@@ -1,3 +1,52 @@
+Besides of user-provided json schema, this library also supports to generate validator from code.
+
+```csharp
+JsonValidator validator = JsonSchemaGenerator.GenerateJsonValidator<TestClass>();
+
+// Now use validator instance as normal
+```
+
+## Supported .net types by now
+
+Numeric types: byte, sbyte, short, ushort, int, uint, long, ulong, float, double, decimal.
+
+Boolean, String, Dictionary<string,TAny>, JsonElement, JsonDocument, JsonNode, JsonValue, JsonArray, JsonObject, generic type of IEnumerable<TAny>, Enum, Guid, Uri, DateTimeOffset, DateTime, Nullable value type (generic type of Nullable<TValue>), Custom object.
+
+## Supported validation attributes by now
+
+Besides of generating validator by type, you can also indicate more constraint by Attributes, check their constructors arguments then you can get usage:
+
+- EmailAttribute
+- ExclusiveMaximumAttribute
+- ExclusiveMinimumAttribute
+- MaximumAttribute
+- MinimumAttribute
+- MultipleOfAttribute
+- StringEnumAttribute
+- IntegerEnumAttribute
+- IPv4Attribute
+- IPv6Attribute
+- LengthRangeAttribute (for both string length and array length)
+- MaxLengthAttribute (for both string length and array length)
+- MinLengthAttribute (for both string length and array length)
+- UniqueItemsAttribute (for array)
+- NumberRangeAttribute
+- PatternAttribute (for string)
+
+Example:
+
+```csharp
+class TestClass
+{
+    [Maximum(2)]
+    public int Prop { get; set; }
+
+    [LengthRange(10, 20)]
+    [Pattern("*abc*")]
+    public string StringProp { get; set; }
+}
+```
+
 ## Nullable consideration
 
 By default, this library will treat all .net reference types as be nullable. If you would mark some reference typed properties as be not nullable, annotate those properties with `[LateApexEarlySpeed.Json.Schema.Generator.NotNullAttribute]`
