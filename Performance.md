@@ -1,3 +1,5 @@
+## Performance result
+
 'Lateapexearlyspeed.Json.Schema' has good performance compared with existing more popular and excellent .Net implementations in common cases by BenchmarkDotnet result.
 
 *Some Benchmark result (note they are compared under same use pattern - see [Performance Tips](#performance-tips) ):*
