@@ -6,20 +6,19 @@ By doing that, developers may have more friendly method invoke chains and will n
 
 ```csharp
     var b = new JsonSchemaBuilder();
-    b.IsJsonObject()
-                .HasProperty("A", b => b.IsJsonString().HasMinLength(5))
-                .HasProperty("B", b => b.IsJsonNumber().IsGreaterThan(1).IsLessThan(10))
-                .HasProperty("C", b => b.IsJsonArray().HasMinLength(5).HasItems(b =>
-                {
-                    b.NotJsonNull();
-                }))
-                .HasProperty("D", b => b.Or(
-                        b => b.IsJsonFalse(),
-                        b => b.IsJsonNumber().Equal(0),
-                        b => b.IsJsonObject().HasCustomValidation((JsonElement element) => element.GetProperty("Prop").ValueKind == JsonValueKind.True, 
-                            jsonElement => $"Cannot pass my custom validation, data is {jsonElement}")
-                    )
-                );
+    b.ObjectHasProperty("A", b => b.IsJsonString().HasMinLength(5))
+    .HasProperty("B", b => b.IsJsonNumber().IsGreaterThan(1).IsLessThan(10))
+    .HasProperty("C", b => b.IsJsonArray().HasMinLength(5).HasItems(b =>
+    {
+        b.NotJsonNull();
+    }))
+    .HasProperty("D", b => b.Or(
+        b => b.IsJsonFalse(),
+        b => b.IsJsonNumber().Equal(0),
+        b => b.IsJsonObject().HasCustomValidation((JsonElement element) => element.GetProperty("Prop").ValueKind == JsonValueKind.True, 
+            jsonElement => $"Cannot pass my custom validation, data is {jsonElement}")
+      )
+    );
     JsonValidator jsonValidator = b.BuildValidator();
     jsonValidator.Validate(...);
 ```
@@ -64,6 +63,7 @@ By doing that, developers may have more friendly method invoke chains and will n
   - HasCustomValidation
   - Equivalent
   - HasNoProperty
+- ObjectHasProperty
 - Or
 
 There are HasCustomValidation() overloads which can be used to create custom validation logic unit.
