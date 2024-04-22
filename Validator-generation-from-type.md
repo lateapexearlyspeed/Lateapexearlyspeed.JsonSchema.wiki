@@ -32,6 +32,7 @@ Besides of generating validator by type, you can also indicate more constraint b
 - UniqueItemsAttribute (for array)
 - NumberRangeAttribute
 - PatternAttribute (for string)
+- [JsonConverter(typeof(JsonStringEnumConverter))] (It is standard attribute and json converter from STJ for enum type and enum typed property)
 
 Example:
 
