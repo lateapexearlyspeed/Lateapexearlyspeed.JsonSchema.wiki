@@ -22,3 +22,5 @@ Extend keyword involved build method list:
 - HasCustomValidation(...)
 - HasNoProperty()
 - NotContains()
+- StartsWith()
+- EndsWith()
