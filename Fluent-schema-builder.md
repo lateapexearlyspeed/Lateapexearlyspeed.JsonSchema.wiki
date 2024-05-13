@@ -37,6 +37,8 @@ By doing that, developers may have more friendly method invoke chains and will n
   - HasMinLength
   - HasPattern
   - HasCustomValidation
+  - NotMatch
+  - EndsWith
 - StringEqual
 - StringHasPattern
 - IsJsonNumber:
@@ -59,6 +61,10 @@ By doing that, developers may have more friendly method invoke chains and will n
   - Contains
   - NotContains
   - Equivalent
+  - HasCollection
+  - Empty
+  - NotEmpty
+  - Single
 - ArrayHasItems
 - ArrayContains
 - IsJsonObject:
