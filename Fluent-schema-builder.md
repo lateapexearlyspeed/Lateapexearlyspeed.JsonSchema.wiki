@@ -38,6 +38,7 @@ By doing that, developers may have more friendly method invoke chains and will n
   - HasPattern
   - HasCustomValidation
   - NotMatch
+  - StartsWith
   - EndsWith
 - StringEqual
 - StringHasPattern
