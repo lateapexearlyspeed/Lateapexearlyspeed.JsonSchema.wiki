@@ -4,17 +4,29 @@
 
 *Some Benchmark result (note they are compared under same use pattern - see [Performance Tips](#performance-tips) ):*
 
+BenchmarkDotNet v0.13.10, Windows 11 (10.0.22631.3737/23H2/2023Update/SunValley3)
+
 12th Gen Intel Core i7-12800H, 1 CPU, 20 logical and 14 physical cores
 
-  [Host]     : .NET 6.0.25 (6.0.2523.51912), X64 RyuJIT AVX2
+.NET SDK 8.0.202
 
-  DefaultJob : .NET 6.0.25 (6.0.2523.51912), X64 RyuJIT AVX2
+  [Host]     : .NET 6.0.31 (6.0.3124.26714), X64 RyuJIT AVX2
+
+  DefaultJob : .NET 6.0.31 (6.0.3124.26714), X64 RyuJIT AVX2
   
+### Non-reuse Json Schema instance:
+*Valid data case:*
+| Method                              | Mean        | Error    | StdDev   | Gen0    | Gen1   | Allocated |
+|------------------------------------ |------------:|---------:|---------:|--------:|-------:|----------:|
+| ValidateByPopularSTJBasedValidator  | 1,389.43 us | 9.956 us | 8.826 us | 11.7188 | 5.8594 | 152.38 KB |
+| ValidateByThisValidator             |    58.24 us | 0.789 us | 0.699 us |  4.5166 | 0.2441 |  56.15 KB |
+
+### Reuse Json Schema instance:
 *Valid data case:*
 | Method                             | Mean        | Error     | StdDev    | Gen0    | Gen1   | Allocated |
 |----------------------------------- |------------:|----------:|----------:|--------:|-------:|----------:|
-| ValidateByPopularSTJBasedValidator |    29.80 us |  0.584 us |  0.573 us |  4.4556 | 0.2441 |   55.1 KB |
-| ValidateByThisValidator            |    15.99 us |  0.305 us |  0.300 us |  1.9531 |      - |   24.2 KB |
+| ValidateByPopularSTJBasedValidator |    31.19 us | 0.602 us  | 0.863 us  |  4.5166 | 0.2441 |  55.71 KB |
+| ValidateByThisValidator            |    15.98 us | 0.202 us  | 0.189 us  |  2.0752 |      - |   25.6 KB |
 
 *Invalid data case:*
 | Method                             | Mean        | Error     | StdDev     | Median      | Gen0    | Gen1   | Allocated |
