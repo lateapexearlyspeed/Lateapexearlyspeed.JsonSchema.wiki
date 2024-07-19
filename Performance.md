@@ -154,4 +154,4 @@ Note: "STJ" means "System.Text.Json" which is built-in json package in .net sdk,
 ```
 
 ## <a name="performance-tips"></a> Performance Tips
-Reuse instantiated JsonValidator instances (which basically represent json schema) to validate incoming json instance data if possible in your cases, to gain better performance.
+Reuse instantiated JsonValidator instances (which basically represent json schema) to validate incoming json instance data if possible in your cases, to gain better performance. `Validate()` on shared JsonValidator instance is thread-safe.
