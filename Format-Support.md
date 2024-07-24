@@ -31,3 +31,19 @@ public class TestCustomFormatValidator : FormatValidator
 // register it globally
 FormatRegistry.AddFormatType<TestCustomFormatValidator>();
 ```
+
+Sometimes you may want to override existing standard format validation logic, not only just add new format. You can do like following:
+
+```csharp
+[Format("date-time")] // this is standard format name in json schema
+public class UpdatedDateTimeFormatValidator : FormatValidator
+{
+    public override bool Validate(string content)
+    {
+        // custom format validation logic here...
+    }
+}
+
+// register it globally
+FormatRegistry.SetFormatType<UpdatedDateTimeFormatValidator>();
+```
