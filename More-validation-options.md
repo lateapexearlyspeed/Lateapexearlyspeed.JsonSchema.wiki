@@ -51,3 +51,35 @@ Assert.Equal("Expect type(s): 'String' but actual is 'Number'", validationResult
 Assert.Equal("/a/b", validationResult.InstanceLocation!.ToString());
 Assert.Equal("/properties/A/properties/B/type", validationResult.RelativeKeywordLocation!.ToString());
 ```
+
+### Static cache size of regular expression
+
+Library includes a global static cache for regular expression instances, which can not only cache recent used regex instances by LRU manner but also manage Regex instances' warm-up timing based on individual instances' usage, this is different from static cache for standard System.Text.RegularExpressions.Regex.
+
+All pattern-related keywords even across JsonValidator instances share this global cache so to improve regular expression related performance. To configure maximum number of entries in the current static cache, use:
+
+```csharp
+public class JsonValidator
+{
+    public static int GlobalRegexCacheSize { get; set; }
+}
+```
+
+### How long a pattern matching method should attempt a match before it times out
+
+As mentioned in best practice of regex usage:
+
+> when using System.Text.RegularExpressions to process untrusted input, pass a timeout. A malicious user can provide input to RegularExpressions, causing a Denial-of-Service attack.
+
+this library supports passing corresponding regex timeout when call Validate() against different json instances.
+
+```csharp
+public class JsonSchemaOptions
+{
+    /// <summary>
+    /// Gets or sets a value that specifies how long a pattern matching method should attempt a match before it times out.
+    /// </summary>
+    /// <returns>A time-out interval, or System.Text.RegularExpressions.Regex.InfiniteMatchTimeout" to indicate that the pattern matching method should not time out. The default is RegexFactory.DefaultMatchTimeout.</returns>
+    public TimeSpan RegexMatchTimeout { get; set; }
+}
+```
