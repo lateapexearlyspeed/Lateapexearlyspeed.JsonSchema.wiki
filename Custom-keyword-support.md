@@ -12,7 +12,11 @@ Besides of standard keywords defined in json schema specification, library suppo
 ```
 
 ```csharp
+// this is to add new keyword type TKeyword. It will check and throw if an keyword type with the same keyword name already exists in the ValidationKeywordRegistry
 ValidationKeywordRegistry.AddKeyword<CustomKeyword>();
+
+// Or, use this to set keyword type <typeparamref name="TKeyword"/>. If specified keyword name does not exist, it is added; otherwise it is updated with new keyword type.
+ValidationKeywordRegistry.SetKeyword<CustomKeyword>();
 ```
 
 ```csharp
