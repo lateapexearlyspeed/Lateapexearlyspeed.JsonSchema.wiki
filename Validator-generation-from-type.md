@@ -48,9 +48,90 @@ class TestClass
 }
 ```
 
-## Nullable consideration
+## Nullable consideration (JsonSchemaGeneratorOptions.NullabilityTypeInfo)
 
-By default, this library will treat all .net reference types as be nullable. If you would mark some reference typed properties as be not nullable, annotate those properties with `[LateApexEarlySpeed.Json.Schema.Generator.NotNullAttribute]`
+### NullabilityPolicy.BasedOnAttribute
+
+By default, this library will treat all .net reference types as be nullable. If you would mark some reference typed properties as be not nullable, annotate those properties with `[LateApexEarlySpeed.Json.Schema.Generator.NotNullAttribute]` - this default behavior is defined by `ReferenceTypeNullabilityPolicy`: `NullabilityPolicy.BasedOnAttribute`.
+
+### NullabilityPolicy.BasedOnNullabilityAnnotation
+
+This library also supports reading nullabilities of reference typed properties (fields) by [.net nullability annotation](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references) - this behavior is defined by `ReferenceTypeNullabilityPolicy`: `NullabilityPolicy.BasedOnNullabilityAnnotation`
+
+In general, to opt in nullability annotation policy:
+
+```csharp
+var options = new JsonSchemaGeneratorOptions{ NullabilityTypeInfo = { ReferenceTypeNullabilityPolicy = NullabilityPolicy.BasedOnNullabilityAnnotation }};
+JsonValidator jsonValidator = JsonSchemaGenerator.GenerateJsonValidator(type, options);
+```
+
+_Note: the well-known technical pain point of reading nullability annotation is for generic types. This has been overcome by implementing another nuget package: [LateApexEarlySpeed.Nullability.Generic](https://medium.com/@lateapexearlyspeed/net-nullability-annotation-info-reading-even-if-on-generic-type-3cdc788a1915) and referencing it._
+
+The effect of generation is something like:
+
+```csharp
+private class CustomObjectForNullabilityAnnotationTest
+{
+    public int? IntegerProp1 { get; set; }
+    public int IntegerProp2 { get; set; }
+
+    public string? StringProp1 { get; set; }
+    public string StringProp2 { get; set; } = null!;
+
+    public InnerClass<List<GenericArgumentClass>?>? ObjectProp1 { get; set; }
+    public InnerClass<List<GenericArgumentClass>> ObjectProp2 { get; set; } = null!;
+
+    public class InnerClass<T>
+    {
+        public int? IntegerProp1 { get; set; }
+        public int IntegerProp2 { get; set; }
+
+        public string? StringProp1 { get; set; }
+        public string StringProp2 { get; set; } = null!;
+
+        public T? GenericProp1 { get; set; }
+        public T GenericProp2 { get; set; } = default!;
+    }
+
+    public class GenericArgumentClass
+    {
+        public int? IntegerProp1 { get; set; }
+        public int IntegerProp2 { get; set; }
+
+        public string? StringProp1 { get; set; }
+        public string StringProp2 { get; set; } = null!;
+    }
+}
+
+JsonValidator jsonValidator = JsonSchemaGenerator.GenerateJsonValidator(typeof(CustomObjectForNullabilityAnnotationTest), options);
+string jsonInstance = """
+            {
+              "IntegerProp1": null,
+              "IntegerProp2": 1,
+              "StringProp1": null,
+              "StringProp2": "abc",
+              "ObjectProp1": null,
+              "ObjectProp2": {
+                "IntegerProp1": null,
+                "IntegerProp2": 1,
+                "StringProp1": null,
+                "StringProp2": "abc",
+                "GenericProp1": null,
+                "GenericProp2": [
+                  {
+                    "IntegerProp1": null,
+                    "IntegerProp2": 1,
+                    "StringProp1": null,
+                    "StringProp2": "abc"
+                  }
+                ]
+              }
+            }
+""";
+ValidationResult validationResult = jsonValidator.Validate(jsonInstance);
+
+Assert.Equal(true, validationResult.IsValid);
+```
 
 ## Required or ignored
 
@@ -60,7 +141,7 @@ If you would mark some properties as required properties in json, annotate them 
 
 If you would mark some properties as explicit ignored ones (that is, ignore validation even if they appear in json), annotate them with `[System.Text.Json.Serialization.JsonIgnoreAttribute]`
 
-## Custom property name
+## Custom property name (JsonSchemaGeneratorOptions.PropertyNamingPolicy)
 
 As what System.Text.Json supports for property name, this library supports user custom property name by attributes or options:
 
