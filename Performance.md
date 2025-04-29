@@ -1,4 +1,8 @@
-## Performance result
+## Performance comparison of JSON Schema implementations for .NET
+
+Have a look at this [blog article](https://medium.com/@lateapexearlyspeed/performance-comparison-of-json-schema-implementations-for-net-ead3d092a473) to demonstrate performance advantage of this library comparing with other existing famous and popular libraries, the benchmark data is from official Json Schema test suite.
+
+## Performance result about validating single 'full-keywords' schema
 
 'Lateapexearlyspeed.Json.Schema' has good performance compared with existing more popular and excellent .Net implementations in common cases by BenchmarkDotnet result.
 
