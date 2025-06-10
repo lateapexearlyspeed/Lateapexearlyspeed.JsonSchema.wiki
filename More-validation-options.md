@@ -83,3 +83,11 @@ public class JsonSchemaOptions
     public TimeSpan RegexMatchTimeout { get; set; }
 }
 ```
+
+### Validation output format
+
+This libray supports 2 output format by configuring `JsonSchemaOptions.OutputFormat`:
+
+- **FailFast**: Indicates that only first failed validation node found out will be returned. This will enable **fast-fail** pattern (eg. one of the cases is when one failed validation keyword is found, it may skip follow-up keywords validation inside same json schema)
+
+- **List**: Indicates that all failed validations will be returned
