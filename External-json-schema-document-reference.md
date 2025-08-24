@@ -16,3 +16,4 @@ var jsonValidator = new JsonValidator(jsonSchema);
 await jsonValidator.AddHttpDocumentAsync(new Uri("http://this-is-json-schema-document"));
 ValidationResult validationResult = jsonValidator.Validate(instance);
 ```
+Http response result of remote schema will be cached globally, with configurable cache expiration time. See [more option](https://github.com/lateapexearlyspeed/Lateapexearlyspeed.JsonSchema/wiki/More-validation-options).
