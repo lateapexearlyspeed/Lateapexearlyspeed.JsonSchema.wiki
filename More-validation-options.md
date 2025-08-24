@@ -91,3 +91,15 @@ This libray supports 2 output format by configuring `JsonSchemaOptions.OutputFor
 - **FailFast** (default): Indicates that only first failed validation node found out will be returned. This will enable **fast-fail** pattern (eg. one of the cases is when one failed validation keyword is found, it may skip follow-up keywords validation inside same json schema)
 
 - **List**: Indicates that all failed validations will be returned
+
+### Remote http schema cache expiration time
+
+This library supports remote (http) schema reference, it will access network to retrieve http schema content by specified url.
+The http response is cached globally, and you can configure its global expiration time by:
+
+```csharp
+public class JsonValidator
+{
+    public static int HttpDocumentCacheAbsoluteExpiration { get; set; } // it is relative to cache creation time, default is 1 hour.
+}
+```
