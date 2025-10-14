@@ -86,7 +86,7 @@ public class JsonSchemaOptions
 
 ### Validation output format
 
-This libray supports 2 output format by configuring `JsonSchemaOptions.OutputFormat`:
+This library supports 2 output format by configuring `JsonSchemaOptions.OutputFormat`:
 
 - **FailFast** (default): Indicates that only first failed validation node found out will be returned. This will enable **fast-fail** pattern (eg. one of the cases is when one failed validation keyword is found, it may skip follow-up keywords validation inside same json schema)
 
@@ -103,3 +103,15 @@ public class JsonValidator
     public static int HttpDocumentCacheAbsoluteExpiration { get; set; } // it is relative to cache creation time, default is 1 hour.
 }
 ```
+
+### JSON arrays comparison options
+
+This library supports to specify JSON arrays comparison implementation. JSON arrays comparison is used in keywords e.g. `const` and `uniqueItems` and so on. By default, standard JSON schema defines JSON arrays are same as _Equality_ which considers elements order. However this library also supports options to compare arrays by other manners e.g. _orderless_, or, implement customized array comparison.
+
+JSON arrays comparison implementation is specified by configuring `JsonSchemaOptions.JsonArrayEqualityComparer`:
+
+- **JsonCollectionEqualityComparer.Equality** (default): Indicates to compare JSON arrays considering elements order.
+
+- **JsonCollectionEqualityComparer.Equivalence**: Indicates to compare JSON arrays ignoring elements order.
+
+- implment `JsonCollectionEqualityComparer` to compare JSON arrays with customized way
