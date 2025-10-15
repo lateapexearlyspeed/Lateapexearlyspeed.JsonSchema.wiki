@@ -112,6 +112,10 @@ JSON arrays comparison implementation is specified by configuring `JsonSchemaOpt
 
 - **JsonCollectionEqualityComparer.Equality** (default): Indicates to compare JSON arrays considering elements order.
 
+`[1, 2, 3]` node and `[3, 2, 1]` node will be treated as different JSON arrays during schema validation.
+
 - **JsonCollectionEqualityComparer.Equivalence**: Indicates to compare JSON arrays ignoring elements order.
 
-- implment `JsonCollectionEqualityComparer` to compare JSON arrays with customized way
+`[1, 2, 3]` node and `[3, 2, 1]` node will be treated as same JSON arrays during schema validation.
+
+- implement `JsonCollectionEqualityComparer` to compare JSON arrays with customized way
