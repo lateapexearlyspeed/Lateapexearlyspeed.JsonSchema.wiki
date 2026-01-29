@@ -1,5 +1,46 @@
 ## More validation options
 
+### Dialect (schema version) selection
+
+"Lateapexearlyspeed.Json.Schema" supports json schema versions: draft7, draft2019 and draft2020 (which are most commonly used and LTS versions), which means your json schema can be as following:
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#", // or https://json-schema.org/draft/2019-09/schema, https://json-schema.org/draft/2020-12/schema
+  "properties": {
+    "foo": { "type": "integer" },
+    "bar": { "type": "string" }
+  }
+}
+```
+
+based on standard, `$schema` keyword in json schema is to declare which dialect of JSON Schema the schema was written for, and this library will recognize this and use corresponding semantics to parse current json schema.
+
+For some json schema which have no `$schema` keyword, e.g:
+
+```json
+{
+  "properties": {
+    "foo": { "type": "integer" },
+    "bar": { "type": "string" }
+  }
+}
+```
+
+this library will use default dialect (draft2020) to parse current non-$schema json schema. You can configure this "default" dialect value by `JsonValidatorOptions.DefaultDialect`:
+
+```csharp
+class JsonValidatorOptions
+{
+    /// <summary>
+    /// Gets or sets a value that determines default dialect when there is no '$schema' identifier in Json schema. The default value is <see cref="DialectKind.Draft202012"/>.
+    /// </summary>
+    public DialectKind DefaultDialect { get; set; }
+}
+
+var jsonValidator = new JsonValidator(schema, new JsonValidatorOptions { DefaultDialect = DialectKind.Draft7 }); // use draft7 as default version
+```
+
 ### Case-insensitive property names matching
 
 "Lateapexearlyspeed.Json.Schema" supports to validate JSON data with case-insensitive property names matching.
