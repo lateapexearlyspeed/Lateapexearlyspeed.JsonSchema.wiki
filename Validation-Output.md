@@ -12,8 +12,6 @@ When validation failed, you can check detailed error information by:
 
 - **ValidationErrors**: all failed validation nodes during validation. If `JsonSchemaOptions.OutputFormat` is set to `OutputFormat.FailFast`, this will contain only first found failed validation node. In every validation error node:
 
-  - **ResultCode**: The specific error type when validation failed.
-
   - **ErrorMessage**: the specific wording for human readable message
 
   - **Keyword**: current keyword when validation failed
