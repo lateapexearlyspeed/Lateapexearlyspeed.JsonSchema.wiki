@@ -11,13 +11,33 @@ Besides of standard keywords defined in json schema specification, library suppo
 }
 ```
 
-```csharp
-// this is to add new keyword type TKeyword. It will check and throw if an keyword type with the same keyword name already exists in the ValidationKeywordRegistry
-ValidationKeywordRegistry.AddKeyword<CustomKeyword>();
+Register the custom keyword globally when the keyword should be available to all `JsonValidator` instances in the current process:
 
-// Or, use this to set keyword type <typeparamref name="TKeyword"/>. If specified keyword name does not exist, it is added; otherwise it is updated with new keyword type.
-ValidationKeywordRegistry.SetKeyword<CustomKeyword>();
+```csharp
+// Add new keyword type CustomKeyword. It will check and throw if a keyword type
+// with the same keyword name and dialect already exists in the global ValidationKeywordRegistry.
+ValidationKeywordRegistry.Global.AddKeyword<CustomKeyword>();
+
+// Or, set keyword type CustomKeyword. If the specified keyword name and dialect do not exist,
+// it is added; otherwise it is updated with the new keyword type.
+ValidationKeywordRegistry.Global.SetKeyword<CustomKeyword>();
 ```
+
+Register the custom keyword on a specific `JsonValidatorOptions` instance when different validators need independent custom keyword registrations:
+
+```csharp
+var options = new JsonValidatorOptions();
+
+// Add keyword only for validators created with this options instance.
+options.KeywordRegistry.AddKeyword<CustomKeyword>();
+
+// Or, set/replace keyword only for validators created with this options instance.
+options.KeywordRegistry.SetKeyword<CustomKeyword>();
+
+var jsonValidator = new JsonValidator(jsonSchema, options);
+```
+
+When resolving a keyword implementation, the per-`JsonValidatorOptions` keyword registry takes higher precedence than `ValidationKeywordRegistry.Global`. Resolution is based on both keyword name and dialect. If the option-level registry does not contain an implementation for that specific keyword name and dialect, the global registry is used as fallback.
 
 ```csharp
 [Keyword("customKeyword")] // It is your custom keyword name
