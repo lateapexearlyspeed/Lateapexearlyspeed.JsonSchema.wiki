@@ -20,7 +20,6 @@ This library supports following formats currently:
 If you need to support an additional format, implement a custom `FormatValidator` and register it before creating the `JsonValidator` that uses it:
 
 ```csharp
-[Format("custom_format")] // this is your custom format name in json schema
 public class TestCustomFormatValidator : FormatValidator
 {
     public override bool Validate(string content)
@@ -30,10 +29,10 @@ public class TestCustomFormatValidator : FormatValidator
 }
 
 // register it globally
-FormatRegistry.Global.AddFormatType<TestCustomFormatValidator>();
+FormatRegistry.Global.AddFormat("custom_format", () => new TestCustomFormatValidator());
 ```
 
-The custom validator type must be annotated with `FormatAttribute`. It should also be instantiable by the library, so prefer a public parameterless constructor.
+The factory passed to `AddFormat` is evaluated lazily. The created validator is cached and reused by the registry, so custom format validators should be stateless and thread-safe.
 
 ## Per-`JsonValidatorOptions` custom format
 
@@ -43,7 +42,7 @@ Custom formats registered this way are isolated to the `JsonValidator` instances
 
 ```csharp
 var options = new JsonValidatorOptions();
-options.FormatRegistry.AddFormatType<TestCustomFormatValidator>();
+options.FormatRegistry.AddFormat("custom_format", () => new TestCustomFormatValidator());
 
 var validator = new JsonValidator(schema, options);
 ```
@@ -52,10 +51,9 @@ A format validator is resolved per format name. The per-`JsonValidatorOptions` l
 
 ## Override existing format validation
 
-Sometimes you may want to override existing standard format validation logic, not only add a new format. You can do this globally with `FormatRegistry.Global.SetFormatType<TFormatValidator>()`:
+Sometimes you may want to override existing standard format validation logic, not only add a new format. You can do this globally with `FormatRegistry.Global.SetFormat`:
 
 ```csharp
-[Format("date-time")] // this is standard format name in json schema
 public class UpdatedDateTimeFormatValidator : FormatValidator
 {
     public override bool Validate(string content)
@@ -65,14 +63,14 @@ public class UpdatedDateTimeFormatValidator : FormatValidator
 }
 
 // override it globally
-FormatRegistry.Global.SetFormatType<UpdatedDateTimeFormatValidator>();
+FormatRegistry.Global.SetFormat("date-time", () => new UpdatedDateTimeFormatValidator());
 ```
 
 You can also override a standard format only for one `JsonValidatorOptions` instance:
 
 ```csharp
 var options = new JsonValidatorOptions();
-options.FormatRegistry.SetFormatType<UpdatedDateTimeFormatValidator>();
+options.FormatRegistry.SetFormat("date-time", () => new UpdatedDateTimeFormatValidator());
 
 var validator = new JsonValidator(schema, options);
 ```
