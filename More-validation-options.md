@@ -125,6 +125,41 @@ public class JsonSchemaOptions
 }
 ```
 
+### Validation timeout
+
+For some valid schemas, validation work can grow exponentially with the nesting depth of the JSON instance. A typical case is a recursive schema with `oneOf` / `anyOf` over several definitions. Even a small document can then keep a thread busy for a long time. The library already protects regex matching with `RegexMatchTimeout`. To put an upper bound on the whole `Validate()` call when validating untrusted input, set `JsonSchemaOptions.ValidationTimeout`:
+
+```csharp
+public class JsonSchemaOptions
+{
+    /// <summary>
+    /// Gets or sets a value that specifies how long a validation method should run before it times out.
+    /// </summary>
+    /// <returns>A time-out interval, or JsonValidator.InfiniteValidationTimeout to indicate that the validation method should not time out. The default is JsonValidator.InfiniteValidationTimeout.</returns>
+    public TimeSpan ValidationTimeout { get; set; }
+}
+```
+
+When the timeout is exceeded, `Validate()` throws `ValidationTimeoutException` instead of returning a `ValidationResult`. This lets callers tell "validation took too long" apart from "instance is invalid":
+
+```csharp
+try
+{
+    ValidationResult validationResult = jsonValidator.Validate(instance, new JsonSchemaOptions
+    {
+        ValidationTimeout = TimeSpan.FromMilliseconds(500)
+    });
+}
+catch (ValidationTimeoutException e)
+{
+    // e.ValidationTimeout: the configured timeout
+}
+```
+
+Notes:
+
+- The default is `JsonValidator.InfiniteValidationTimeout`, which means validation never times out.
+
 ### Validation output format
 
 This library supports 2 output format by configuring `JsonSchemaOptions.OutputFormat`:
